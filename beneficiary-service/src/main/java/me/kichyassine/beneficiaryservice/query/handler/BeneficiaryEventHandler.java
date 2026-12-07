@@ -7,38 +7,40 @@ import me.kichyassine.beneficiaryservice.events.BeneficiaryUpdatedEvent;
 import me.kichyassine.beneficiaryservice.query.entity.Beneficiary;
 import me.kichyassine.beneficiaryservice.query.repository.BeneficiaryRepository;
 import org.axonframework.eventhandling.EventHandler;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class BeneficiaryEventHandler {
 
     private final BeneficiaryRepository beneficiaryRepository;
 
     @EventHandler
-    public void on(BeneficiaryCreatedEvent event) {
-        beneficiaryRepository.save(new Beneficiary(
-                event.id(),
-                event.nom(),
-                event.prenom(),
-                event.rib(),
-                event.type()
-        ));
+    public void handleCreateBeneficiaryEvent(BeneficiaryCreatedEvent event) {
+        Beneficiary beneficiary = Beneficiary.builder()
+                .id(event.id())
+                .nom(event.nom())
+                .prenom(event.prenom())
+                .rib(event.rib())
+                .type(event.type())
+                .build();
+        beneficiaryRepository.save(beneficiary);
     }
 
     @EventHandler
-    public void on(BeneficiaryUpdatedEvent event) {
-        beneficiaryRepository.save(new Beneficiary(
-                event.id(),
-                event.nom(),
-                event.prenom(),
-                event.rib(),
-                event.type()
-        ));
+    public void handleUpdateBeneficiaryEvent(BeneficiaryUpdatedEvent event) {
+        Beneficiary beneficiary = Beneficiary.builder()
+                .id(event.id())
+                .nom(event.nom())
+                .prenom(event.prenom())
+                .rib(event.rib())
+                .type(event.type())
+                .build();
+        beneficiaryRepository.save(beneficiary);
     }
 
     @EventHandler
-    public void on(BeneficiaryDeletedEvent event) {
+    public void handleDeleteBeneficiaryEvent(BeneficiaryDeletedEvent event) {
         beneficiaryRepository.deleteById(event.id());
     }
 }
