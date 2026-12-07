@@ -16,15 +16,15 @@ public class ChatBotController {
 
     @GetMapping("/chat")
     public String chat(
-            @RequestParam String message,
-            @RequestParam(defaultValue = "default") String conversationId) {
+            @RequestParam("message") String message,
+            @RequestParam(value = "conversationId", defaultValue = "default") String conversationId) {
         return chatBotService.chat(message, conversationId);
     }
 
     @GetMapping(value = "/chatStream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> chatStream(
-            @RequestParam String message,
-            @RequestParam(defaultValue = "default") String conversationId) {
+            @RequestParam("message") String message,
+            @RequestParam(value = "conversationId", defaultValue = "default") String conversationId) {
         return chatBotService.chatStream(message, conversationId);
     }
 
